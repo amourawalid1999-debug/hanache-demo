@@ -1,0 +1,66 @@
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; background: #F3F5F8; color: #14213D; font-family: 'Poppins', sans-serif; text-align: center; line-height: 1.6; }
+h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #001F59; font-size: 26px; }
+
+/* Haut de page */
+.header { background: #001F59; padding: 30px 10px 10px; }
+.logo { width: 240px; height: 130px; object-fit: cover; }
+.menu { position: sticky; top: 0; z-index: 8; background: #001F59; padding: 16px; border-bottom: 3px solid #D4AF37; }
+.menu a { display: inline-block; color: white; text-decoration: none; margin: 0 18px; }
+.menu a:hover { color: #D4AF37; }
+
+/* Présentation */
+.about { max-width: 700px; margin: 50px auto; padding: 0 20px; }
+
+/* Projets */
+.card { display: inline-block; vertical-align: top; box-sizing: border-box; width: 340px; margin: 14px; padding: 0 0 20px; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 31, 89, 0.12); transition: transform 0.3s; }
+.card:hover { transform: translateY(-6px); }
+.card img { display: block; width: 100%; height: 420px; object-fit: contain; background: #001F59; cursor: pointer; }
+.card h2 { font-size: 20px; margin: 18px 12px 4px; }
+.card p { margin: 0 0 14px; color: #8A6D12; }
+.details { list-style: none; margin: 0 0 16px; padding: 0 16px; font-size: 14px; }
+
+/* Boutons */
+.order { display: inline-block; background: #001F59; color: white; border: none; border-radius: 8px; padding: 13px 28px; font: inherit; text-decoration: none; cursor: pointer; }
+.order:hover { background: #D4AF37; color: #001F59; }
+
+/* Formulaire et carte */
+.form { max-width: 440px; margin: 60px auto; padding: 0 20px; }
+input, textarea { width: 100%; box-sizing: border-box; margin-bottom: 12px; padding: 14px; font: inherit; border: 1px solid #C9D1DF; border-radius: 8px; }
+.map { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+.map iframe { width: 100%; height: 360px; border: 0; border-radius: 16px; }
+
+/* Pied de page */
+.footer { background: #001F59; color: white; padding: 30px 20px 90px; }
+.footer a { color: #D4AF37; margin: 0 10px; }
+
+/* Bouton flottant et zoom */
+.flottant { position: fixed; bottom: 20px; left: 20px; z-index: 9; background: #25D366; color: #06331A; padding: 12px 20px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); }
+#zoom { display: none; position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.9); justify-content: center; align-items: center; }
+#zoom img { max-width: 90vw; max-height: 90vh; animation: apparition 0.4s ease; }
+@keyframes apparition { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+/* Téléphone */
+@media (max-width: 600px) {
+  .logo { width: 190px; height: 110px; }
+  .menu { padding: 12px 6px; }
+  .menu a { margin: 0 7px; font-size: 13px; }
+  .card { display: block; width: auto; margin: 16px; }
+  .card img { height: auto; }
+}
+
+.hero { min-height: 480px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px 20px; color: white; background: linear-gradient(rgba(0, 20, 60, 0.55), rgba(0, 20, 60, 0.75)), url("hero.jpg") center / cover; }
+.hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(32px, 6vw, 60px); margin: 0; }
+.hero p { font-size: 18px; }
+.hero .order { background: #D4AF37; color: #001F59; }
+.hero small { margin-top: 24px; opacity: 0.8; }
+
+.slide { background: #001440; }
+.fond { position: sticky; top: 55px; height: calc(100vh - 55px); background: linear-gradient(rgba(0, 20, 60, 0.6), rgba(0, 20, 60, 0.6)), url("hero.jpg") center top / cover; }
+.slide .hero { position: relative; background: none; min-height: 80vh; }
+.slide .about { position: relative; margin: 0 auto; padding: 40px 20px 120px; color: white; }
+.slide .about h2 { color: white; }
+@media (max-width: 600px) { .fond { background-size: auto 150%; } }
+
+.slide .hero { margin-top: calc(55px - 100vh); }
+.card img { height: auto; }

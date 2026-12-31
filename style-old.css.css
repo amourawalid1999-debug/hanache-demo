@@ -1,0 +1,71 @@
+
+  body { background-color: #001F59; color: white; text-align: center; font-family: 'Poppins', sans-serif; }
+  h2 { color: white; font-family: 'Montserrat', sans-serif; }
+  p { color: yellow; }
+  img { max-width: 100%; height: auto; border-radius: 30px; margin: 15px; }
+
+  .header { padding: 10px; border-bottom: 2px solid white; margin-bottom: 20px; }
+  .logo { width: 220px; height: 130px; object-fit: cover; margin: 0; }
+
+  .card { display: inline-block; vertical-align: top; border: 2px solid white; border-radius: 20px; padding: 15px; margin: 10px; transition: transform 0.3s; }
+  .card:hover { transform: scale(1.05); border-color: #D4AF37; }
+  .card img { width: 350px; height: 450px; object-fit: contain; }
+
+  .order { display: inline-block; background-color: white; color: #001F59; padding: 12px 30px; border-radius: 10px; text-decoration: none; }
+  .order:hover { background-color: #D4AF37; }
+
+.footer { border-top: 2px solid white; margin-top: 30px; padding: 20px; }
+.footer p { color: white; }
+.footer a { color: #D4AF37; margin: 0 10px; }
+
+html { scroll-behavior: smooth; }
+ .menu { padding: 15px; }
+ .menu a { color: white; margin: 0 20px; text-decoration: none; }
+ .menu a:hover { color: #D4AF37; }
+
+@media (max-width: 600px) {
+  .card { display: block; margin: 15px 10px; }
+  .card img { width: 100%; height: auto; margin: 10px 0; }
+  .menu a { display: inline-block; margin: 5px 10px; }
+  .logo { width: 180px; height: 110px; }
+h2 { font-size: 18px; }
+p {font-size: 14px; }
+}
+
+.form { max-width: 400px; margin: 30px auto; padding: 0 15px; }
+input, textarea { width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: none; }
+button.order { border: none; cursor: pointer; }
+
+.card img { cursor: pointer; }
+#zoom { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); justify-content: center; align-items: center; z-index: 10; }
+#zoom img { max-width: 90vw; max-height: 90vh; margin: 0; }
+
+document.querySelectorAll(".card img").forEach(function (photo) {
+  photo.onclick = function () {
+    document.getElementById("grande").src = photo.src;
+    document.getElementById("zoom").style.display = "flex";
+  };
+});
+
+function fermer() {
+  document.getElementById("zoom").style.display = "none";
+}
+
+#zoom img { animation: apparition 0.4s ease; }
+
+@keyframes apparition {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.details { list-style: none; padding: 0; line-height: 2; color: white; }
+
+.about { max-width: 700px; margin: 30px auto; padding: 0 15px; line-height: 1.8; }
+.about p { color: white; }
+
+.map { max-width: 700px; margin: 30px auto; padding: 0 15px; }
+.map iframe { width: 100%; height: 350px; border: 0; border-radius: 20px; }
+
+.flottant { position: fixed; bottom: 20px; left: 20px; background-color: #25D366; color: white; padding: 12px 20px; border-radius: 30px; text-decoration: none; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); z-index: 5; }
+
+.form { max-width: 400px; margin: 30px auto; padding: 0 15px; }
